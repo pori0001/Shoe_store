@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoeStoreApp.Views.AddEditOrderPage">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        
+        <Label Text="Статус заказа:"/>
+        <Picker Title="Выберите статус"
+            ItemsSource="{Binding Statuses}"
+            SelectedItem="{Binding StatusOrder}" />
+
+        <Label Text="Пункт выдачи:"/>
+        <Picker ItemsSource="{Binding Points}" 
+            ItemDisplayBinding="{Binding FullAddress}" 
+            SelectedItem="{Binding SelectedPoint}"/>
+
+        <Label Text="Дата заказа:"/>
+        <DatePicker Date="{Binding OrderDate}"/>
+
+        <Label Text="Дата доставки:"/>
+        <DatePicker Date="{Binding DateDelivery}"/>
+
+        <Button Text="Сохранить" Command="{Binding SaveCommand}"/>
+        <Button Text="Удалить" Command="{Binding DeleteCommand}" 
+            BackgroundColor="Red" IsVisible="{Binding IsEditMode}"/>
+    </VerticalStackLayout>
+</ContentPage>

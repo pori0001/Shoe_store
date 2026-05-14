@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoeStoreApp.Views.AddEditProductPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Image Source="{Binding ImagePreview, TargetNullValue='picture.png'}"
+                   HeightRequest="200"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"/>
+
+            <Button Text="Выбрать изображение"
+                    Command="{Binding ChangePhotoCommand}"
+                    HorizontalOptions="Center"
+                    Margin="0,0,0,15"
+                    HeightRequest="40"/>
+
+            <Label Text="Артикул:" FontAttributes="Bold"/>
+            <Entry Text="{Binding Article}"/>
+            
+            <Label Text="Наименование товара:" FontAttributes="Bold"/>
+            <Picker ItemsSource="{Binding NameProductList}"
+        ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedNameProduct}"/>
+
+            <Label Text="Категория:" FontAttributes="Bold"/>
+            <Picker ItemsSource="{Binding CategoryList}"
+        ItemDisplayBinding="{Binding NameCategory}" SelectedItem="{Binding SelectedCategory}"/>
+
+            <Label Text="Поставщик:" FontAttributes="Bold"/>
+            <Picker ItemsSource="{Binding SupplierList}"
+        ItemDisplayBinding="{Binding NameSupplier}" SelectedItem="{Binding SelectedSupplier}"/>
+
+
+            <Label Text="Производитель:" FontAttributes="Bold"/>
+            <Picker ItemsSource="{Binding ManufacturerList}"
+                    ItemDisplayBinding="{Binding NameManufacturer}"
+                    SelectedItem="{Binding SelectedManufacturer}"/>
+
+            <Label Text="Цена:" FontAttributes="Bold"/>
+            <Entry Text="{Binding Price}" Keyboard="Numeric"/>
+
+            <Label Text="Скидка (%):" FontAttributes="Bold"/>
+            <Entry Text="{Binding Discount}" Keyboard="Numeric"/>
+
+            <Label Text="Количество на складе:" FontAttributes="Bold"/>
+            <Entry Text="{Binding Count}" Keyboard="Numeric"/>
+
+            <Label Text="Описание:" FontAttributes="Bold"/>
+            <Editor Text="{Binding Description}" AutoSize="TextChanges"/>
+			<Button Text="Сохранить"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    HeightRequest="50"
+                    Margin="0,20,0,0"/>
+			<Button Text="Удалить"
+                    Command="{Binding DeleteProductCommand}"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    HeightRequest="50"
+                    Margin="0,20,0,0"
+					IsVisible="{Binding IsEditMode}"/>
+
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

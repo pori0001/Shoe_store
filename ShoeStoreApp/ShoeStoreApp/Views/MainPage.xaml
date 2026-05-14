@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoeStoreApp.MainPage">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+        <Border Grid.Row="0" Padding="10,5">
+            <Grid ColumnDefinitions="*, *" HorizontalOptions="Fill" Margin="10">
+                <HorizontalStackLayout Grid.Column="0" Spacing="10" HorizontalOptions="Start">
+                    <Image Source="icon.png" HeightRequest="90" WidthRequest="90"/>
+                    <Label Text="Каталог товаров" 
+               FontSize="36" 
+               Margin="5" 
+               FontAttributes="Bold" 
+               FontFamily="TimesNewRoman" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Column="1" Spacing="10" HorizontalOptions="End" VerticalOptions="Center">
+                    <Label Text="{Binding UserName}" 
+                    FontAttributes="Bold" 
+                    VerticalOptions="Center" 
+                    FontFamily="TimesNewRoman" />
+                    <Button Text="{Binding ActionButtonText}" 
+                    Command="{Binding LogoutCommand}" 
+                    BackgroundColor="Transparent" 
+                    TextColor="Black" 
+                    BorderColor="Black" 
+                    BorderWidth="1"
+                    FontAttributes="Bold" 
+                    HeightRequest="40"
+                    FontFamily="TimesNewRoman" />
+                </HorizontalStackLayout>
+
+            </Grid>
+        </Border>
+
+        <HorizontalStackLayout Grid.Row="1" IsVisible="{Binding IsAdminOrManager}" VerticalOptions="EndAndExpand">
+            <Label Text="Поиск" FontSize="20" VerticalOptions="Center" Margin="10" FontAttributes="Bold"/>
+            <SearchBar Text="{Binding SearchStr}" HeightRequest="40" WidthRequest="250" FontSize="14" Margin="5" Placeholder="Что ищем?"/>
+            <Picker ItemsSource="{Binding ManufacturerList}"
+                        ItemDisplayBinding="{Binding NameManufacturer}"
+                        TextColor="Black"
+                        TitleColor="Gray"
+                        SelectedItem="{Binding SelectedManufacturer}"
+                        WidthRequest="250"
+                        Margin="5"/>
+             
+            <RadioButton Content="По возрастанию"
+                         IsChecked="{Binding IsSortAscending}"
+                         GroupName="SortGroup"
+                         VerticalOptions ="Center"
+                         Margin="5"/>
+
+            <RadioButton Content="По убыванию"
+                         IsChecked="{Binding IsSortDescending}"
+                         GroupName="SortGroup"
+                         VerticalOptions ="Center"
+                         Margin="5"/>
+            <HorizontalStackLayout IsVisible="{Binding IsAdmin}" VerticalOptions="Center" Margin="5,0,0,0">
+                <Button Text="Добавить товар"
+                        Command="{Binding AddProductCommand}"
+                        BackgroundColor="DarkGreen"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="40"/>
+            </HorizontalStackLayout>
+            <Button Text="Заказы"
+                    Command="{Binding GoToOrdersCommand}"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    HeightRequest="40"
+                    Margin="5"/>    
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Products}" Margin="10" SelectionMode="Single" 
+                SelectedItem="{Binding SelectedProduct}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="5" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" BorderColor="Black" HasShadow="False">
+                        <Frame.Triggers>
+                            <DataTrigger TargetType="Frame" Binding="{Binding HasDiscount}" Value="True">
+                                <Setter Property="BackgroundColor" Value="#2E8B57" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Frame" Binding="{Binding IsOutOfStock}" Value="True">
+                                <Setter Property="BackgroundColor" Value="LightBlue" />
+                            </DataTrigger>
+                        </Frame.Triggers>
+                        
+                        <Grid ColumnDefinitions="110, *, 110" ColumnSpacing="10">
+                            <Border Stroke="Black">
+                                <Image Source="{Binding ImageUrl, TargetNullValue='picture.png'}" Aspect="AspectFit" HeightRequest="90" WidthRequest="90" />
+                            </Border>
+                            
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label TextColor="Black" FontAttributes="Bold">
+                                    <Label.Text>
+                                        <MultiBinding StringFormat="{}{0} | {1}">
+                                            <Binding Path="IdCategoryFkNavigation.NameCategory" />
+                                            <Binding Path="IdNameProductFkNavigation.Name" />
+                                        </MultiBinding>
+                                    </Label.Text>
+                                </Label>
+                                <Label Text="{Binding Description, StringFormat='Описание: {0}'}" TextColor="Black" />
+                                <Label Text="{Binding IdManufacturerFkNavigation.NameManufacturer, StringFormat='Производитель: {0}'}" TextColor="Black" />
+                                <Label Text="{Binding IdSuppliersFkNavigation.NameSupplier, StringFormat='Поставщик: {0}'}" TextColor="Black" />
+                                <Label Text="Единица: шт." TextColor="Black" />
+                                <Label Text="{Binding Count, StringFormat='Склад: {0}'}" TextColor="Black" />
+                                
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="Цена:" TextColor="Black" />
+                                    <Label Text="{Binding Price, StringFormat='{0:C0}'}" TextColor="Black">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsDiscounted}" Value="True">
+                                                <Setter Property="TextColor" Value="Red" />
+                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Label Text="{Binding DiscountedPrice, StringFormat='{0:C0}'}" TextColor="Black" FontAttributes="Bold" IsVisible="{Binding IsDiscounted}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <Border Grid.Column="2" Stroke="Black" VerticalOptions="Center">
+                                <VerticalStackLayout HorizontalOptions="Center" Padding="5">
+                                    <Label Text="Скидка" TextColor="Black" HorizontalOptions="Center" FontSize="12" />
+                                    <Label Text="{Binding Discount, StringFormat='{0}%'}" TextColor="Black" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

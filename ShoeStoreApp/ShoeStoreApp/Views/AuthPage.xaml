@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoeStoreApp.Views.AuthPage"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Spacing="20" 
+                         Padding="20"
+                         WidthRequest="350" 
+                         VerticalOptions="Center"
+                         HorizontalOptions="Center">
+
+        <Image Source="icon.png" HeightRequest="90" WidthRequest="90"/>
+
+        <Label Text="Добро пожаловать!"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Entry Text="{Binding Login}"
+               Placeholder="Введите логин"
+               FontSize="14"
+               HeightRequest="40" />
+
+        <Entry Text="{Binding Password}"
+               Placeholder="Введите пароль"
+               IsPassword="True"
+               FontSize="14"
+               HeightRequest="40" />
+
+        <Button Text="Войти"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="Black"
+                BorderColor="Black"
+                BorderWidth="1"
+                FontAttributes="Bold"
+                HeightRequest="45"
+                CornerRadius="10"
+                Command="{Binding LoginCommand}" />
+
+        <Button Text="Войти как гость"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="Black"
+                BorderColor="Black"
+                BorderWidth="1"
+                FontAttributes="Bold"
+                HeightRequest="45"
+                CornerRadius="10"
+                FontSize="14"
+                Command="{Binding GuestCommand}" />
+
+    </VerticalStackLayout>
+</ContentPage>

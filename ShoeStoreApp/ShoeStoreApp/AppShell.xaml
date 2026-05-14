@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ShoeStoreApp.Views"
+    x:Class="ShoeStoreApp.AppShell"
+    Title="Магазин Обуви"
+    FlyoutBehavior="Disabled">
+
+    <ShellContent
+    ContentTemplate="{DataTemplate views:AuthPage}"
+    Route="AuthPage"/>
+
+</Shell>
